@@ -42,7 +42,8 @@ gaps (array: missing information or things to clarify in interview), summary (on
       };
       const result = await App.ai({
         json: true,
-        maxTokens: 1800,
+        // 4000 = the most server.js allows. Answers run ~1400-1800+ tokens; at 1800 some were cut off mid-JSON.
+        maxTokens: 4000,
         system: "You are a fair, careful screening assistant for teacher hiring at an Indian CBSE school. " + FAIRNESS,
         prompt: `Role: ${o.title}
 Must-haves: ${o.mustHaves.join("; ")}
@@ -72,15 +73,22 @@ Return JSON: {
       return updated;
     }
 
+    // One AI request at a time: a double click used to send two (paid) requests and could show an error next to a good result.
+    let busy = false;
     async function run(label, fn, c) {
+      if (busy) return;
+      busy = true;
+      list.querySelectorAll("button").forEach((b) => (b.disabled = true));
       status.replaceChildren(App.notice(`${label} for ${c.name}…`));
       try {
         const updated = await fn(c);
         status.replaceChildren(App.notice(`Done: ${label.toLowerCase()} for ${c.name}.`, "green"));
-        draw();
         showDetail(updated);
       } catch (err) {
         status.replaceChildren(App.notice(err.message, "red"));
+      } finally {
+        busy = false;
+        draw(); // redraws the buttons, enabled again
       }
     }
 
