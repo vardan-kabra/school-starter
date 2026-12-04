@@ -13,7 +13,7 @@ In the workshop you'll add: **1)** a candidate pipeline, **2)** AI CV reading an
 ## Before the workshop (10 minutes)
 
 1. **GitHub:** create an account at github.com.
-2. **Anthropic API key:** at console.anthropic.com, create an account, add billing and a small amount of credit, **set a low monthly spend limit**, then create an API key. Keep it somewhere safe. *(Your Claude subscription doesn't include API usage. This is separate.)*
+2. **Anthropic API key:** at platform.claude.com, create an account, add billing, **buy a small amount of credit and keep auto-reload off**, then create an API key. Keep it somewhere safe. *(Your Claude subscription doesn't include API usage. This is separate.)*
 3. **Railway:** sign up at railway.com **with your GitHub account**.
 4. **Claude Code:** open claude.ai/code and connect GitHub when asked.
 
