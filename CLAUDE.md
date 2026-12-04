@@ -72,6 +72,7 @@ Never add real people's data.
 - Do maths (weighted totals) in JavaScript, not in the prompt.
 - Show errors from `App.ai` with `App.notice(err.message, "red")`, e.g. a missing API key.
 - Claude cannot listen to audio. Use `transcript` (from the browser) and `aboutMe` text.
+- For long JSON answers (screening, CV extraction) pass maxTokens: 4000 to App.ai, and disable the button while a request is running.
 
 ## How to work with this user
 
