@@ -112,11 +112,12 @@ pre.ai { white-space: pre-wrap; background: #f6f7f9; border: 1px solid var(--lin
 .transcript { min-height: 48px; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 10px; margin-top: 10px; color: var(--ink); }
 .transcript .interim { color: var(--muted); }
 a.btn { text-decoration: none; display: inline-block; }
-/* pipeline board (used by modules/pipeline.js) */
-.board { display: grid; grid-template-columns: repeat(7, minmax(170px, 1fr)); gap: 10px; overflow-x: auto; margin-bottom: 16px; }
-.column { background: #eef0f4; border-radius: var(--radius); padding: 10px; min-height: 120px; }
-.column-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-.cand { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 9px 10px; margin-bottom: 8px; cursor: pointer; font-size: 13px; }
+/* pipeline board (used by modules/pipeline.js)
+   120px min columns so all 7 fit a 1280px projector: 1280 - 230 sidebar - 64 padding ≈ 970px; 7×120 + 6×8 = 888px. */
+.board { display: grid; grid-template-columns: repeat(7, minmax(120px, 1fr)); gap: 8px; overflow-x: auto; margin-bottom: 16px; }
+.column { background: #eef0f4; border-radius: var(--radius); padding: 8px; min-height: 120px; }
+.column-head { display: flex; justify-content: space-between; align-items: center; gap: 4px; margin-bottom: 8px; }
+.cand { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 8px; margin-bottom: 8px; cursor: pointer; font-size: 13px; overflow-wrap: anywhere; }
 .cand:hover { border-color: var(--brand); }
 .cand.selected { border-color: var(--brand); box-shadow: 0 0 0 2px var(--brand-soft); }
 button:disabled { opacity: .45; cursor: not-allowed; }
